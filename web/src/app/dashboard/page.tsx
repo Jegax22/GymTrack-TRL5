@@ -154,6 +154,17 @@ function PanelRol({
               {tarjeta.descripcion}
             </p>
 
+{rol === "admin" &&
+  tarjeta.titulo === "Gestión de instructores" && (
+    <Link
+      href="/dashboard/asignaciones"
+      className="mt-5 inline-block rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400"
+    >
+      Asignar clientes
+    </Link>
+  )}
+
+
             <span className="mt-6 inline-block rounded-md border border-slate-700 px-3 py-2 text-xs text-slate-400">
               Módulo en desarrollo
             </span>
