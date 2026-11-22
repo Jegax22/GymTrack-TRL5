@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -138,11 +138,11 @@ async function ContenidoDetalle({ params }: Props) {
   return (
     <>
       <header className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+        <p className="ui-eyebrow">
           Mi rutina
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold">
+        <h1 className="ui-title mt-3">
           {rutinaCliente.title}
         </h1>
 
@@ -161,7 +161,7 @@ async function ContenidoDetalle({ params }: Props) {
       </header>
 
       {rutinaCliente.description && (
-        <section className="mb-8 rounded-xl border border-slate-800 bg-slate-900 p-6">
+        <section className="ui-panel mb-8 p-6">
           <h2 className="text-xl font-semibold">Descripción</h2>
           <p className="mt-3 whitespace-pre-wrap break-words text-slate-300">
             {rutinaCliente.description}
@@ -176,7 +176,7 @@ async function ContenidoDetalle({ params }: Props) {
           {ejercicios.map((ejercicio) => (
             <article
               key={ejercicio.id}
-              className="rounded-xl border border-slate-800 bg-slate-900 p-6"
+              className="ui-panel p-6 transition duration-200 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-raised)]"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded-full bg-cyan-950 px-3 py-1 text-xs text-cyan-300">
@@ -216,7 +216,7 @@ async function ContenidoDetalle({ params }: Props) {
         </div>
 
         {ejercicios.length === 0 && (
-          <p className="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm text-slate-400">
+          <p className="ui-panel mt-6 p-6 text-sm text-slate-400">
             Esta rutina todavía no contiene ejercicios.
           </p>
         )}
@@ -227,36 +227,16 @@ async function ContenidoDetalle({ params }: Props) {
 
 export default function MisRutinaDetallePage(props: Props) {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <header className="border-b border-slate-800 bg-slate-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 p-6">
-          <Link
-            href="/dashboard"
-            className="text-xl font-bold text-cyan-400"
-          >
-            GYMTRACK
-          </Link>
-
-          <Link
-            href="/dashboard/mis-rutinas"
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800"
-          >
-            Volver a mis rutinas
-          </Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <Suspense
-          fallback={
-            <p className="text-slate-400">
-              Cargando detalle de la rutina...
-            </p>
-          }
-        >
-          <ContenidoDetalle {...props} />
-        </Suspense>
-      </div>
-    </main>
+    <DashboardShell role="client" activeHref="/dashboard/mis-rutinas">
+      <Suspense
+        fallback={
+          <p className="text-slate-400">
+            Cargando detalle de la rutina...
+          </p>
+        }
+      >
+        <ContenidoDetalle {...props} />
+      </Suspense>
+    </DashboardShell>
   );
 }

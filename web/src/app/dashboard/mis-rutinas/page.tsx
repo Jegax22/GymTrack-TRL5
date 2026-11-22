@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -107,11 +108,11 @@ async function ContenidoMisRutinas({ searchParams }: Props) {
   return (
     <>
       <header className="mb-10">
-        <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+        <p className="ui-eyebrow">
           Panel de cliente
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold">Mis rutinas</h1>
+        <h1 className="ui-title mt-3">Mis rutinas</h1>
 
         <p className="mt-3 text-slate-400">
           Consulta los planes de entrenamiento asignados por tu instructor.
@@ -119,7 +120,7 @@ async function ContenidoMisRutinas({ searchParams }: Props) {
       </header>
 
       {rutinas.length === 0 ? (
-        <section className="rounded-xl border border-slate-800 bg-slate-900 p-6">
+        <section className="ui-panel p-6">
           <h2 className="text-xl font-semibold">
             No tienes rutinas asignadas
           </h2>
@@ -129,11 +130,11 @@ async function ContenidoMisRutinas({ searchParams }: Props) {
           </p>
         </section>
       ) : (
-        <section className="grid gap-5 md:grid-cols-2">
+        <section className="grid gap-4 md:grid-cols-2">
           {rutinas.map((rutina) => (
             <article
               key={rutina.id}
-              className="rounded-xl border border-slate-800 bg-slate-900 p-6"
+              className="ui-panel p-6 transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-raised)]"
             >
               <span className="rounded-full bg-cyan-950 px-3 py-1 text-xs text-cyan-300">
                 {rutina.difficulty}
@@ -178,7 +179,7 @@ async function ContenidoMisRutinas({ searchParams }: Props) {
 
               <Link
                 href={`/dashboard/mis-rutinas/${rutina.id}`}
-                className="mt-5 inline-block rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+                className="ui-primary mt-5 inline-flex px-4 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 Ver rutina y ejercicios
               </Link>
@@ -192,34 +193,14 @@ async function ContenidoMisRutinas({ searchParams }: Props) {
 
 export default function MisRutinasPage(props: Props) {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <header className="border-b border-slate-800 bg-slate-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 p-6">
-          <Link
-            href="/dashboard"
-            className="text-xl font-bold text-cyan-400"
-          >
-            GYMTRACK
-          </Link>
-
-          <Link
-            href="/dashboard"
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800"
-          >
-            Volver al panel
-          </Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <Suspense
-          fallback={
-            <p className="text-slate-400">Cargando mis rutinas...</p>
-          }
-        >
-          <ContenidoMisRutinas {...props} />
-        </Suspense>
-      </div>
-    </main>
+    <DashboardShell role="client" activeHref="/dashboard/mis-rutinas">
+      <Suspense
+        fallback={
+          <p className="text-slate-400">Cargando mis rutinas...</p>
+        }
+      >
+        <ContenidoMisRutinas {...props} />
+      </Suspense>
+    </DashboardShell>
   );
 }

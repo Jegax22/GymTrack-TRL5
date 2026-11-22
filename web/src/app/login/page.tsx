@@ -20,8 +20,8 @@ export default function LoginPage() {
   );
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-12 text-white">
-      <section className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--background)] px-4 py-12 text-white">
+      <section className="relative w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-10">
         <Link
           href="/"
           className="text-sm font-bold tracking-widest text-cyan-400"
@@ -29,7 +29,7 @@ export default function LoginPage() {
           GYMTRACK
         </Link>
 
-        <h1 className="mt-6 text-3xl font-bold">
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight">
           Iniciar sesión
         </h1>
 
@@ -40,7 +40,7 @@ export default function LoginPage() {
         {state.message && (
           <div
             role="alert"
-            className="mt-5 rounded-lg border border-red-800 bg-red-950 p-4 text-sm text-red-200"
+            className="mt-5 rounded-xl border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-200"
           >
             {state.message}
           </div>
@@ -63,7 +63,7 @@ export default function LoginPage() {
               autoComplete="email"
               disabled={pending}
               placeholder="correo@ejemplo.com"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-white outline-none focus:border-cyan-400 disabled:opacity-60"
+              className="ui-field text-white disabled:opacity-60"
             />
           </div>
 
@@ -83,14 +83,14 @@ export default function LoginPage() {
               autoComplete="current-password"
               disabled={pending}
               placeholder="Tu contraseña"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-white outline-none focus:border-cyan-400 disabled:opacity-60"
+              className="ui-field text-white disabled:opacity-60"
             />
           </div>
 
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-lg bg-cyan-500 px-5 py-3 font-semibold text-slate-950 hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-cyan-400 px-5 py-3.5 font-semibold text-slate-950 transition hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? "Verificando..." : "Iniciar sesión"}
           </button>

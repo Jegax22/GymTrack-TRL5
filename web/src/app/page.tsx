@@ -77,18 +77,18 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <div className="mx-auto max-w-5xl px-6 py-12">
-        <header className="border-b border-slate-800 pb-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+    <main className="min-h-screen bg-[var(--background)] text-white">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
+        <header className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-6 py-10 sm:px-10 sm:py-14">
+          <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
             GymTrack
           </p>
 
-          <h1 className="mt-4 text-4xl font-bold">
+        <h1 className="relative mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
             Gestión inteligente para gimnasios
           </h1>
 
-          <p className="mt-3 max-w-2xl text-slate-400">
+          <p className="relative mt-5 max-w-2xl text-base leading-7 text-slate-400">
             Plataforma web para administrar usuarios,
             asignar rutinas y realizar seguimiento
             del progreso de los clientes.
@@ -97,28 +97,28 @@ export default function Home() {
 
         <nav
           aria-label="Acceso de usuarios"
-          className="mt-8 flex flex-wrap gap-4"
+          className="mt-7 flex flex-wrap gap-3"
         >
           <Link
             href="/login"
-            className="rounded-lg bg-cyan-500 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-400"
+            className="rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
           >
             Iniciar sesión
           </Link>
 
           <Link
             href="/registro"
-            className="rounded-lg border border-slate-700 px-6 py-3 font-semibold hover:bg-slate-800"
+            className="rounded-xl border border-[var(--border)] px-5 py-3 font-semibold text-slate-200 transition hover:border-cyan-400/30 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
           >
             Crear cuenta
           </Link>
         </nav>
 
-        <section className="mt-10 grid gap-6 md:grid-cols-3">
+        <section className="mt-8 grid gap-4 md:grid-cols-3">
           {roles.map((role) => (
             <article
               key={role.title}
-              className="rounded-xl border border-slate-800 bg-slate-900 p-6"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/30 hover:bg-[var(--surface-raised)]"
             >
               <h2 className="text-xl font-semibold">
                 {role.title}
@@ -131,8 +131,8 @@ export default function Home() {
           ))}
         </section>
 
-        <section className="mt-10 rounded-xl border border-slate-800 bg-slate-900 p-6">
-          <h2 className="text-lg font-semibold">
+        <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+          <h2 className="text-lg font-semibold tracking-tight">
             Estado de los servicios
           </h2>
 
@@ -147,7 +147,7 @@ export default function Home() {
           </Suspense>
         </section>
 
-        <footer className="mt-12 border-t border-slate-800 pt-6 text-sm text-slate-500">
+        <footer className="mt-12 border-t border-[var(--border)] pt-6 text-sm text-slate-500">
           GymTrack TRL5 — Proyecto académico de
           Ingeniería de Sistemas, UNAD.
         </footer>

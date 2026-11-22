@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 type Perfil = {
   id: string;
@@ -106,11 +106,11 @@ async function ListadoUsuarios() {
   return (
     <>
       <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+        <p className="ui-eyebrow">
           Administración
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold">
+        <h1 className="ui-title mt-3">
           Gestión de usuarios
         </h1>
 
@@ -127,7 +127,7 @@ async function ListadoUsuarios() {
         {indicadores.map((indicador) => (
           <article
             key={indicador.titulo}
-            className="rounded-xl border border-slate-800 bg-slate-900 p-5"
+            className="ui-panel p-5"
           >
             <p className="text-sm text-slate-400">
               {indicador.titulo}
@@ -140,8 +140,8 @@ async function ListadoUsuarios() {
         ))}
       </section>
 
-      <section className="mt-8 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
-        <div className="border-b border-slate-800 p-6">
+      <section className="ui-panel mt-8 overflow-hidden">
+        <div className="border-b border-[var(--border)] p-6">
           <h2 className="text-xl font-semibold">
             Usuarios registrados
           </h2>
@@ -153,8 +153,8 @@ async function ListadoUsuarios() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[650px] text-left text-sm">
-            <thead className="bg-slate-800/60 text-slate-300">
+          <table className="ui-table w-full min-w-[650px] text-left text-sm">
+            <thead>
               <tr>
                 <th scope="col" className="px-6 py-4">
                   Nombre
@@ -168,11 +168,11 @@ async function ListadoUsuarios() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-800">
+            <tbody>
               {usuarios.map((usuario) => (
                 <tr
                   key={usuario.id}
-                  className="hover:bg-slate-800/40"
+                  className="transition-colors"
                 >
                   <td className="px-6 py-4 font-medium">
                     {usuario.full_name || "Sin nombre"}
@@ -211,36 +211,16 @@ async function ListadoUsuarios() {
 
 export default function UsuariosPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <header className="border-b border-slate-800 bg-slate-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between p-6">
-          <Link
-            href="/dashboard"
-            className="text-xl font-bold text-cyan-400"
-          >
-            GYMTRACK
-          </Link>
-
-          <Link
-            href="/dashboard"
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800"
-          >
-            Volver al panel
-          </Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <Suspense
-          fallback={
-            <p className="text-slate-400">
-              Verificando permisos y cargando usuarios...
-            </p>
-          }
-        >
-          <ListadoUsuarios />
-        </Suspense>
-      </div>
-    </main>
+    <DashboardShell role="admin" activeHref="/dashboard/usuarios">
+      <Suspense
+        fallback={
+          <p className="text-slate-400">
+            Verificando permisos y cargando usuarios...
+          </p>
+        }
+      >
+        <ListadoUsuarios />
+      </Suspense>
+    </DashboardShell>
   );
 }

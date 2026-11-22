@@ -6,6 +6,7 @@ import { connection } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
 import { crearRutina } from "@/app/actions/rutinas";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 type Rutina = {
   id: string;
@@ -88,15 +89,15 @@ async function ContenidoRutinas({
   return (
     <>
       <header className="mb-10">
-        <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+        <p className="ui-eyebrow">
           Panel de instructor
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold">
+        <h1 className="ui-title mt-3">
           Gestión de rutinas
         </h1>
 
-        <p className="mt-3 text-slate-400">
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
           Crea y organiza planes de entrenamiento
           para los clientes del gimnasio.
         </p>
@@ -111,8 +112,8 @@ async function ContenidoRutinas({
         </div>
       )}
 
-      <section className="grid gap-8 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
+      <section className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl shadow-black/10">
           <h2 className="text-xl font-semibold">
             Crear nueva rutina
           </h2>
@@ -131,7 +132,7 @@ async function ContenidoRutinas({
                 minLength={3}
                 maxLength={100}
                 placeholder="Ej. Entrenamiento general A"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-cyan-400"
+                className="ui-field"
               />
             </div>
 
@@ -148,7 +149,7 @@ async function ContenidoRutinas({
                 minLength={3}
                 maxLength={120}
                 placeholder="Ej. Acondicionamiento físico general"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-cyan-400"
+                className="ui-field"
               />
             </div>
 
@@ -163,7 +164,7 @@ async function ContenidoRutinas({
                 rows={4}
                 maxLength={1000}
                 placeholder="Descripción general de la rutina"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-cyan-400"
+                className="ui-field"
               />
             </div>
 
@@ -177,7 +178,7 @@ async function ContenidoRutinas({
                 name="difficulty"
                 required
                 defaultValue=""
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
+                className="ui-field"
               >
                 <option value="" disabled>
                   Selecciona una dificultad
@@ -205,20 +206,20 @@ async function ContenidoRutinas({
                 max={180}
                 step={1}
                 placeholder="Ej. 45"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-cyan-400"
+                className="ui-field"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full rounded-lg bg-cyan-500 px-5 py-3 font-semibold text-slate-950 hover:bg-cyan-400"
+              className="ui-primary w-full px-5 py-3"
             >
               Guardar rutina
             </button>
           </form>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
+        <div className="ui-panel p-6">
           <h2 className="text-xl font-semibold">
             Resumen del instructor
           </h2>
@@ -227,7 +228,7 @@ async function ContenidoRutinas({
             Rutinas creadas
           </p>
 
-          <p className="mt-2 text-5xl font-bold text-cyan-400">
+          <p className="mt-2 font-mono text-5xl font-semibold text-[var(--accent)]">
             {rutinas.length}
           </p>
 
@@ -247,7 +248,7 @@ async function ContenidoRutinas({
           {rutinas.map((rutina) => (
             <article
               key={rutina.id}
-              className="rounded-xl border border-slate-800 bg-slate-900 p-6"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition duration-200 hover:border-cyan-400/30 hover:bg-[var(--surface-raised)]"
             >
               <span className="rounded-full bg-cyan-950 px-3 py-1 text-xs text-cyan-300">
                 {rutina.difficulty}
@@ -286,7 +287,7 @@ async function ContenidoRutinas({
         </div>
 
         {rutinas.length === 0 && (
-          <p className="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm text-slate-400">
+          <p className="ui-panel mt-6 p-6 text-sm text-slate-400">
             Todavía no has creado ninguna rutina.
           </p>
         )}
@@ -297,36 +298,14 @@ async function ContenidoRutinas({
 
 export default function RutinasPage(props: Props) {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <header className="border-b border-slate-800 bg-slate-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between p-6">
-          <Link
-            href="/dashboard"
-            className="text-xl font-bold text-cyan-400"
-          >
-            GYMTRACK
-          </Link>
-
-          <Link
-            href="/dashboard"
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800"
-          >
-            Volver al panel
-          </Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <Suspense
-          fallback={
-            <p className="text-slate-400">
-              Cargando rutinas...
-            </p>
-          }
-        >
-          <ContenidoRutinas {...props} />
-        </Suspense>
-      </div>
-    </main>
+    <DashboardShell role="instructor" activeHref="/dashboard/rutinas">
+      <Suspense
+        fallback={
+          <p className="text-slate-400">Cargando rutinas...</p>
+        }
+      >
+        <ContenidoRutinas {...props} />
+      </Suspense>
+    </DashboardShell>
   );
 }

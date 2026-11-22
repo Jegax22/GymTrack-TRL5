@@ -1,11 +1,11 @@
 
-import Link from "next/link";
 import { Suspense } from "react";
 import { redirect, notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
 import { agregarEjercicio } from "@/app/actions/ejercicios";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -140,11 +140,11 @@ if (!rutina) {
   return (
     <>
       <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+        <p className="ui-eyebrow">
           Gestión de rutinas
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold">
+        <h1 className="ui-title mt-3">
           {rutina.title}
         </h1>
 
@@ -166,14 +166,14 @@ if (!rutina) {
       {estado && mensajes[estado] && (
         <div
           role="status"
-          className="mb-6 rounded-xl border border-cyan-900 bg-cyan-950/30 p-4 text-sm text-cyan-200"
+          className="ui-panel-muted mb-6 p-4 text-sm text-[var(--accent)]"
         >
           {mensajes[estado]}
         </div>
       )}
 
       <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
+        <div className="ui-panel p-6">
           <h2 className="text-xl font-semibold">
             Agregar ejercicio
           </h2>
@@ -204,7 +204,7 @@ if (!rutina) {
                 minLength={3}
                 maxLength={120}
                 placeholder="Ej. Sentadilla sin carga"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-cyan-400"
+                className="ui-field"
               />
             </div>
 
@@ -224,7 +224,7 @@ if (!rutina) {
                   min={1}
                   max={10}
                   step={1}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
+                  className="ui-field"
                 />
               </div>
 
@@ -243,7 +243,7 @@ if (!rutina) {
                   min={1}
                   max={100}
                   step={1}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
+                  className="ui-field"
                 />
               </div>
             </div>
@@ -265,7 +265,7 @@ if (!rutina) {
                   max={600}
                   step={1}
                   defaultValue={60}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
+                  className="ui-field"
                 />
               </div>
 
@@ -289,7 +289,7 @@ if (!rutina) {
                       ? siguientePosicion
                       : undefined
                   }
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
+                  className="ui-field"
                 />
               </div>
             </div>
@@ -307,21 +307,21 @@ if (!rutina) {
                 rows={3}
                 maxLength={500}
                 placeholder="Indicaciones generales del instructor"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-cyan-400"
+                  className="ui-field"
               />
             </div>
 
             <button
               type="submit"
               disabled={siguientePosicion > 100}
-              className="w-full rounded-lg bg-cyan-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+              className="ui-primary w-full px-5 py-3 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Guardar ejercicio
             </button>
           </form>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
+        <div className="ui-panel p-6">
           <h2 className="text-xl font-semibold">
             Resumen de la rutina
           </h2>
@@ -330,7 +330,7 @@ if (!rutina) {
             Ejercicios registrados
           </p>
 
-          <p className="mt-2 text-5xl font-bold text-cyan-400">
+          <p className="mt-2 font-mono text-5xl font-semibold text-[var(--accent)]">
             {ejercicios.length}
           </p>
 
@@ -350,7 +350,7 @@ if (!rutina) {
           {ejercicios.map((ejercicio) => (
             <article
               key={ejercicio.id}
-              className="rounded-xl border border-slate-800 bg-slate-900 p-6"
+              className="ui-panel p-6"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded-full bg-cyan-950 px-3 py-1 text-xs text-cyan-300">
@@ -395,7 +395,7 @@ if (!rutina) {
         </div>
 
         {ejercicios.length === 0 && (
-          <p className="mt-6 rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm text-slate-400">
+          <p className="ui-panel mt-6 p-6 text-sm text-slate-400">
             Esta rutina todavía no contiene ejercicios.
           </p>
         )}
@@ -406,36 +406,16 @@ if (!rutina) {
 
 export default function RutinaDetallePage(props: Props) {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <header className="border-b border-slate-800 bg-slate-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 p-6">
-          <Link
-            href="/dashboard"
-            className="text-xl font-bold text-cyan-400"
-          >
-            GYMTRACK
-          </Link>
-
-          <Link
-            href="/dashboard/rutinas"
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800"
-          >
-            Volver a mis rutinas
-          </Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <Suspense
-          fallback={
-            <p className="text-slate-400">
-              Cargando detalles de la rutina...
-            </p>
-          }
-        >
-          <DetalleRutina {...props} />
-        </Suspense>
-      </div>
-    </main>
+    <DashboardShell role="instructor" activeHref="/dashboard/rutinas">
+      <Suspense
+        fallback={
+          <p className="text-slate-400">
+            Cargando detalles de la rutina...
+          </p>
+        }
+      >
+        <DetalleRutina {...props} />
+      </Suspense>
+    </DashboardShell>
   );
 }

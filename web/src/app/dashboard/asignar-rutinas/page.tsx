@@ -1,11 +1,11 @@
 
-import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
 import { asignarRutina } from "@/app/actions/asignar-rutina";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 type Props = {
   searchParams: Promise<{ estado?: string }>;
@@ -184,15 +184,15 @@ async function ContenidoAsignaciones({
   return (
     <>
       <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+        <p className="ui-eyebrow">
           Panel de instructor
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold">
+        <h1 className="ui-title mt-3">
           Asignar rutinas a clientes
         </h1>
 
-        <p className="mt-3 text-slate-400">
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
           Vincula tus planes de entrenamiento con
           los clientes bajo tu responsabilidad.
         </p>
@@ -208,7 +208,7 @@ async function ContenidoAsignaciones({
       )}
 
       <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl shadow-black/10">
           <h2 className="text-xl font-semibold">
             Nueva asignación
           </h2>
@@ -230,7 +230,7 @@ async function ContenidoAsignaciones({
                 name="workout_plan_id"
                 required
                 defaultValue=""
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
+                className="ui-field"
               >
                 <option value="" disabled>
                   Selecciona una rutina
@@ -260,7 +260,7 @@ async function ContenidoAsignaciones({
                 name="client_id"
                 required
                 defaultValue=""
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3"
+                className="ui-field"
               >
                 <option value="" disabled>
                   Selecciona un cliente
@@ -284,7 +284,7 @@ async function ContenidoAsignaciones({
                 rutinas.length === 0 ||
                 clientes.length === 0
               }
-              className="w-full rounded-lg bg-cyan-500 px-5 py-3 font-semibold text-slate-950 hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl bg-cyan-400 px-5 py-3.5 font-semibold text-slate-950 transition hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Asignar rutina
             </button>
@@ -304,7 +304,7 @@ async function ContenidoAsignaciones({
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <h2 className="text-xl font-semibold">
             Resumen
           </h2>
@@ -334,16 +334,16 @@ async function ContenidoAsignaciones({
         </div>
       </section>
 
-      <section className="mt-8 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
-        <div className="border-b border-slate-800 p-6">
+      <section className="ui-panel mt-8 overflow-hidden">
+        <div className="border-b border-[var(--border)] p-6">
           <h2 className="text-xl font-semibold">
             Asignaciones realizadas
           </h2>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[550px] text-left text-sm">
-            <thead className="bg-slate-800/60 text-slate-300">
+          <table className="ui-table w-full min-w-[550px] text-left text-sm">
+            <thead>
               <tr>
                 <th scope="col" className="p-4">
                   Cliente
@@ -357,7 +357,7 @@ async function ContenidoAsignaciones({
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-800">
+            <tbody>
               {asignacionesVisibles.map((asignacion) => (
                 <tr key={asignacion.id}>
                   <td className="p-4">
@@ -400,36 +400,16 @@ async function ContenidoAsignaciones({
 
 export default function AsignarRutinasPage(props: Props) {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <header className="border-b border-slate-800 bg-slate-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 p-6">
-          <Link
-            href="/dashboard"
-            className="text-xl font-bold text-cyan-400"
-          >
-            GYMTRACK
-          </Link>
-
-          <Link
-            href="/dashboard"
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800"
-          >
-            Volver al panel
-          </Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <Suspense
-          fallback={
-            <p className="text-slate-400">
-              Cargando rutinas y clientes...
-            </p>
-          }
-        >
-          <ContenidoAsignaciones {...props} />
-        </Suspense>
-      </div>
-    </main>
+    <DashboardShell role="instructor" activeHref="/dashboard/asignar-rutinas">
+      <Suspense
+        fallback={
+          <p className="text-slate-400">
+            Cargando rutinas y clientes...
+          </p>
+        }
+      >
+        <ContenidoAsignaciones {...props} />
+      </Suspense>
+    </DashboardShell>
   );
 }
