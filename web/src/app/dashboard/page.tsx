@@ -154,6 +154,17 @@ function PanelRol({
               {tarjeta.descripcion}
             </p>
 
+{rol === "instructor" &&
+  tarjeta.titulo === "Crear rutinas" && (
+    <Link
+      href="/dashboard/rutinas"
+      className="mt-5 inline-block rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+    >
+      Gestionar rutinas
+    </Link>
+  )}
+
+
 {rol === "admin" &&
   tarjeta.titulo === "Gestión de instructores" && (
     <Link
