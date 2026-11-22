@@ -1,6 +1,41 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { headers } from "next/headers";
+
+function getAllowedOrigin(requestHeaders: Headers) {
+  const deploymentOrigin =
+    process.env.DEPLOY_PRIME_URL ?? process.env.URL;
+
+  if (deploymentOrigin) {
+    const url = new URL(deploymentOrigin);
+
+    if (url.protocol === "https:") {
+      return url.origin;
+    }
+  }
+
+  const requestOrigin = requestHeaders.get("origin");
+
+  if (requestOrigin) {
+    const url = new URL(requestOrigin);
+
+    if (
+      url.protocol === "http:" &&
+      (url.hostname === "localhost" || url.hostname === "127.0.0.1")
+    ) {
+      return url.origin;
+    }
+  }
+
+  const host = requestHeaders.get("host");
+
+  if (host?.startsWith("localhost:") || host?.startsWith("127.0.0.1:")) {
+    return `http://${host}`;
+  }
+
+  throw new Error("No se pudo determinar un origen de redirección permitido.");
+}
 
 export type RegistroState = {
   status: "idle" | "success" | "error";
@@ -48,6 +83,7 @@ export async function registrarCliente(
 
   try {
     const supabase = await createClient();
+    const origin = getAllowedOrigin(await headers());
 
     const { error } = await supabase.auth.signUp({
       email,
@@ -56,6 +92,7 @@ export async function registrarCliente(
         data: {
           full_name: nombre,
         },
+        emailRedirectTo: `${origin}/auth/callback`,
       },
     });
 
