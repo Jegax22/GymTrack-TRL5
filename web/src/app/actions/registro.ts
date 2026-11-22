@@ -5,10 +5,17 @@ import { headers } from "next/headers";
 
 function getAllowedOrigin(requestHeaders: Headers) {
   const deploymentOrigin =
-    process.env.DEPLOY_PRIME_URL ?? process.env.URL;
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+    process.env.VERCEL_URL ??
+    process.env.DEPLOY_PRIME_URL ??
+    process.env.URL;
 
   if (deploymentOrigin) {
-    const url = new URL(deploymentOrigin);
+    const url = new URL(
+      deploymentOrigin.includes("://")
+        ? deploymentOrigin
+        : `https://${deploymentOrigin}`
+    );
 
     if (url.protocol === "https:") {
       return url.origin;
@@ -115,10 +122,11 @@ export async function registrarCliente(
         "Solicitud procesada. Si el registro es válido, recibirás instrucciones para confirmar tu correo. Revisa también la carpeta de spam.",
     };
   } catch (error) {
-    console.error(
-      "GYMTRACK_REGISTRO_EXCEPTION",
-      error instanceof Error ? error.name : "UnknownError"
-    );
+    console.error("GYMTRACK_REGISTRO_EXCEPTION", {
+      name: error instanceof Error ? error.name : "UnknownError",
+      message:
+        error instanceof Error ? error.message.slice(0, 200) : "Unknown error",
+    });
 
     return {
       status: "error",
