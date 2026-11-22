@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 // Este componente consulta Supabase durante la solicitud.
 async function EstadoSupabase() {
+  await connection();
+
   const supabase = await createClient();
 
   const { error } = await supabase

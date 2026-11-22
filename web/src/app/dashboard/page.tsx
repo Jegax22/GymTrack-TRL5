@@ -12,6 +12,8 @@ type Rol = "admin" | "instructor" | "client";
 type Tarjeta = {
   titulo: string;
   descripcion: string;
+  href?: string;
+  textoBoton?: string;
 };
 
 const modulos: Record<Rol, Tarjeta[]> = {
@@ -20,11 +22,15 @@ const modulos: Record<Rol, Tarjeta[]> = {
       titulo: "Gestión de usuarios",
       descripcion:
         "Administración de clientes, instructores y cuentas.",
+      href: "/dashboard/usuarios",
+      textoBoton: "Ver usuarios registrados",
     },
     {
       titulo: "Gestión de instructores",
       descripcion:
         "Organización del personal del gimnasio.",
+      href: "/dashboard/asignaciones",
+      textoBoton: "Asignar clientes",
     },
     {
       titulo: "Supervisión de rutinas",
@@ -48,11 +54,15 @@ const modulos: Record<Rol, Tarjeta[]> = {
       titulo: "Crear rutinas",
       descripcion:
         "Diseño de planes de entrenamiento.",
+      href: "/dashboard/rutinas",
+      textoBoton: "Gestionar rutinas",
     },
     {
       titulo: "Asignar entrenamientos",
       descripcion:
         "Asignación de rutinas a clientes.",
+      href: "/dashboard/asignar-rutinas",
+      textoBoton: "Asignar rutinas a clientes",
     },
     {
       titulo: "Seguimiento",
@@ -66,6 +76,8 @@ const modulos: Record<Rol, Tarjeta[]> = {
       titulo: "Mis rutinas",
       descripcion:
         "Consulta de los entrenamientos asignados.",
+      href: "/dashboard/mis-rutinas",
+      textoBoton: "Ver mis rutinas",
     },
     {
       titulo: "Mi progreso",
@@ -154,31 +166,18 @@ function PanelRol({
               {tarjeta.descripcion}
             </p>
 
-{rol === "instructor" &&
-  tarjeta.titulo === "Crear rutinas" && (
-    <Link
-      href="/dashboard/rutinas"
-      className="mt-5 inline-block rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
-    >
-      Gestionar rutinas
-    </Link>
-  )}
-
-
-{rol === "admin" &&
-  tarjeta.titulo === "Gestión de instructores" && (
-    <Link
-      href="/dashboard/asignaciones"
-      className="mt-5 inline-block rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400"
-    >
-      Asignar clientes
-    </Link>
-  )}
-
-
-            <span className="mt-6 inline-block rounded-md border border-slate-700 px-3 py-2 text-xs text-slate-400">
-              Módulo en desarrollo
-            </span>
+            {tarjeta.href && tarjeta.textoBoton ? (
+              <Link
+                href={tarjeta.href}
+                className="mt-5 inline-block rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+              >
+                {tarjeta.textoBoton}
+              </Link>
+            ) : (
+              <span className="mt-6 inline-block rounded-md border border-slate-700 px-3 py-2 text-xs text-slate-400">
+                Módulo en desarrollo
+              </span>
+            )}
           </article>
         ))}
       </section>
@@ -187,13 +186,12 @@ function PanelRol({
 }
 
 async function ContenidoDashboard() {
-  // Evita acceder a datos de sesion durante
-  // el prerenderizado de Next.js 16.
+  // Evitar consultas de sesión durante el prerenderizado.
   await connection();
 
   const supabase = await createClient();
 
-  // Comprobar la identidad del usuario.
+  // 1. Comprobar la identidad autenticada.
   const { data, error: authError } =
     await supabase.auth.getClaims();
 
@@ -203,7 +201,7 @@ async function ContenidoDashboard() {
     redirect("/login");
   }
 
-  // Obtener el rol desde PostgreSQL.
+  // 2. Consultar el perfil desde PostgreSQL.
   const { data: perfil, error: profileError } =
     await supabase
       .from("profiles")
@@ -226,6 +224,7 @@ async function ContenidoDashboard() {
     );
   }
 
+  // 3. Validar que el rol sea reconocido.
   if (!esRolValido(perfil.role)) {
     return (
       <section className="rounded-xl border border-red-900 bg-red-950/30 p-6">
@@ -240,6 +239,7 @@ async function ContenidoDashboard() {
     );
   }
 
+  // 4. Renderizar el panel correspondiente.
   return (
     <PanelRol
       nombre={perfil.full_name || "Usuario"}

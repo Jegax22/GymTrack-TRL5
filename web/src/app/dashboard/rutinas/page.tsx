@@ -273,6 +273,14 @@ async function ContenidoRutinas({
                   {rutina.estimated_minutes} minutos
                 </span>
               </div>
+
+<Link
+  href={`/dashboard/rutinas/${rutina.id}`}
+  className="mt-5 inline-block rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+>
+  Ver y agregar ejercicios
+</Link>
+
             </article>
           ))}
         </div>
