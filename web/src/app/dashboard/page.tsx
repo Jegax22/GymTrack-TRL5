@@ -186,12 +186,10 @@ function PanelRol({
 }
 
 async function ContenidoDashboard() {
-  // Evitar consultas de sesión durante el prerenderizado.
   await connection();
 
   const supabase = await createClient();
 
-  // 1. Comprobar la identidad autenticada.
   const { data, error: authError } =
     await supabase.auth.getClaims();
 
@@ -201,7 +199,6 @@ async function ContenidoDashboard() {
     redirect("/login");
   }
 
-  // 2. Consultar el perfil desde PostgreSQL.
   const { data: perfil, error: profileError } =
     await supabase
       .from("profiles")
@@ -224,7 +221,6 @@ async function ContenidoDashboard() {
     );
   }
 
-  // 3. Validar que el rol sea reconocido.
   if (!esRolValido(perfil.role)) {
     return (
       <section className="ui-panel border-red-400/30 bg-red-950/20 p-6">
@@ -239,7 +235,6 @@ async function ContenidoDashboard() {
     );
   }
 
-  // 4. Renderizar el panel correspondiente.
   return (
     <DashboardShell role={perfil.role} activeHref="/dashboard">
       <PanelRol

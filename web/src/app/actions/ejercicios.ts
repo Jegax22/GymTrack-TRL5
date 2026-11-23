@@ -30,7 +30,6 @@ export async function agregarEjercicio(formData: FormData) {
 
   const notes = String(formData.get("notes") ?? "").trim();
 
-  // No construir redirecciones con identificadores arbitrarios.
   if (!esUuid(planId)) {
     redirect("/dashboard/rutinas");
   }
@@ -70,7 +69,6 @@ export async function agregarEjercicio(formData: FormData) {
 
   const supabase = await createClient();
 
-  // Verificar identidad.
   const { data: authData, error: authError } =
     await supabase.auth.getClaims();
 
@@ -80,7 +78,6 @@ export async function agregarEjercicio(formData: FormData) {
     redirect("/login");
   }
 
-  // Verificar rol real.
   const { data: perfil, error: profileError } =
     await supabase
       .from("profiles")
@@ -92,7 +89,6 @@ export async function agregarEjercicio(formData: FormData) {
     redirect("/dashboard");
   }
 
-  // Comprobar que la rutina pertenece al instructor.
   const { data: rutina, error: rutinaError } =
     await supabase
       .from("workout_plans")
@@ -105,7 +101,6 @@ export async function agregarEjercicio(formData: FormData) {
     redirect("/dashboard/rutinas");
   }
 
-  // Registrar el ejercicio.
   const { error } = await supabase
     .from("workout_exercises")
     .insert({

@@ -19,12 +19,10 @@ const nombresRol: Record<string, string> = {
 };
 
 async function ListadoUsuarios() {
-  // Evitar consultas privadas durante prerenderizado.
   await connection();
 
   const supabase = await createClient();
 
-  // 1. Verificar autenticacion.
   const { data: authData, error: authError } =
     await supabase.auth.getClaims();
 
@@ -34,7 +32,6 @@ async function ListadoUsuarios() {
     redirect("/login");
   }
 
-  // 2. Consultar el rol desde PostgreSQL.
   const { data: perfilActual, error: roleError } =
     await supabase
       .from("profiles")
@@ -50,13 +47,10 @@ async function ListadoUsuarios() {
     );
   }
 
-  // 3. Solo administradores pueden usar esta pagina.
   if (perfilActual.role !== "admin") {
     redirect("/dashboard");
   }
 
-  // 4. Consultar perfiles.
-  // PostgreSQL aplica tambien la politica RLS.
   const { data, error } = await supabase
     .from("profiles")
     .select("id, full_name, role, created_at")

@@ -40,7 +40,6 @@ async function ContenidoAsignaciones({
   const { estado } = await searchParams;
   const supabase = await createClient();
 
-  // 1. Verificar sesion.
   const { data: authData, error: authError } =
     await supabase.auth.getClaims();
 
@@ -50,7 +49,6 @@ async function ContenidoAsignaciones({
     redirect("/login");
   }
 
-  // 2. Comprobar el rol real.
   const { data: perfil, error: perfilError } =
     await supabase
       .from("profiles")
@@ -62,8 +60,6 @@ async function ContenidoAsignaciones({
     redirect("/dashboard");
   }
 
-  // 3. Consultar rutinas propias, vinculaciones
-  // y asignaciones registradas.
   const [
     rutinasResultado,
     vinculacionesResultado,
@@ -116,8 +112,6 @@ async function ContenidoAsignaciones({
   const asignaciones =
     (asignacionesResultado.data ?? []) as Asignacion[];
 
-  // 4. Obtener los identificadores de clientes
-  // que pertenecen a este instructor.
   const clientIds = vinculaciones.map(
     (vinculacion) => vinculacion.client_id
   );
@@ -147,7 +141,6 @@ async function ContenidoAsignaciones({
     clientes = (data ?? []) as Cliente[];
   }
 
-  // 5. Crear mapas para mostrar nombres.
   const nombresClientes = new Map(
     clientes.map((cliente) => [
       cliente.id,
@@ -159,8 +152,6 @@ async function ContenidoAsignaciones({
     rutinas.map((rutina) => [rutina.id, rutina.title])
   );
 
-  // Mostrar solo asignaciones asociadas
-  // a los clientes y rutinas actualmente visibles.
   const asignacionesVisibles = asignaciones.filter(
     (asignacion) =>
       nombresClientes.has(asignacion.client_id) &&

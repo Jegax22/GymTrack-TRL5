@@ -61,7 +61,6 @@ export async function registrarCliente(
 
   const password = String(formData.get("password") ?? "");
 
-  // Validar el nombre
   if (nombre.length < 3 || nombre.length > 100) {
     return {
       status: "error",
@@ -69,7 +68,6 @@ export async function registrarCliente(
     };
   }
 
-  // Validar el correo
   if (
     email.length > 254 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -80,7 +78,6 @@ export async function registrarCliente(
     };
   }
 
-  // Validar la longitud de la contraseña
   if (password.length < 12 || password.length > 128) {
     return {
       status: "error",

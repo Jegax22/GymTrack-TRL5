@@ -32,7 +32,6 @@ async function ContenidoAsignaciones({
   const { estado } = await searchParams;
   const supabase = await createClient();
 
-  // Verificar la identidad.
   const { data: authData, error: authError } =
     await supabase.auth.getClaims();
 
@@ -42,7 +41,6 @@ async function ContenidoAsignaciones({
     redirect("/login");
   }
 
-  // Verificar el rol en PostgreSQL.
   const { data: perfilActual, error: roleError } =
     await supabase
       .from("profiles")
@@ -54,7 +52,6 @@ async function ContenidoAsignaciones({
     redirect("/dashboard");
   }
 
-  // Consultar perfiles y relaciones.
   const [perfilesResult, asignacionesResult] =
     await Promise.all([
       supabase

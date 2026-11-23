@@ -30,7 +30,6 @@ async function ContenidoRutinas({
   const { estado } = await searchParams;
   const supabase = await createClient();
 
-  // 1. Comprobar autenticacion.
   const { data: authData, error: authError } =
     await supabase.auth.getClaims();
 
@@ -40,7 +39,6 @@ async function ContenidoRutinas({
     redirect("/login");
   }
 
-  // 2. Comprobar rol de instructor.
   const { data: profile, error: profileError } =
     await supabase
       .from("profiles")
@@ -52,7 +50,6 @@ async function ContenidoRutinas({
     redirect("/dashboard");
   }
 
-  // 3. Consultar exclusivamente las rutinas propias.
   const { data, error } = await supabase
     .from("workout_plans")
     .select(

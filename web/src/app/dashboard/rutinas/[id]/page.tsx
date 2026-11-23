@@ -43,7 +43,6 @@ async function DetalleRutina({
 
   const supabase = await createClient();
 
-  // Comprobar sesion.
   const { data: authData, error: authError } =
     await supabase.auth.getClaims();
 
@@ -53,7 +52,6 @@ async function DetalleRutina({
     redirect("/login");
   }
 
-  // Comprobar rol.
   const { data: perfil, error: profileError } =
     await supabase
       .from("profiles")
@@ -65,7 +63,6 @@ async function DetalleRutina({
     redirect("/dashboard");
   }
 
-  // Obtener solo una rutina propia.
   const { data: rutina, error: rutinaError } =
     await supabase
       .from("workout_plans")
@@ -90,7 +87,6 @@ if (!rutina) {
 }
 
 
-  // Consultar ejercicios de esta rutina.
   const { data, error } = await supabase
     .from("workout_exercises")
     .select(
@@ -113,7 +109,6 @@ if (!rutina) {
 
   const ejercicios = (data ?? []) as Ejercicio[];
 
-  // Proponer la primera posicion disponible.
   const posicionesUsadas = new Set(
     ejercicios.map((ejercicio) => ejercicio.position)
   );

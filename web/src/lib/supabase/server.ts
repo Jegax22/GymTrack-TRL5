@@ -18,8 +18,6 @@ export async function createClient() {
               cookieStore.set(name, value, options);
             });
           } catch {
-            // Los Server Components no pueden modificar cookies.
-            // El Proxy de sesiones se configurará después.
           }
         },
       },

@@ -36,8 +36,6 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  // Verifica las credenciales y actualiza la sesion
-  // cuando sea necesario.
   await supabase.auth.getClaims();
 
   return response;

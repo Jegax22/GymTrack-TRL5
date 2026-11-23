@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-// Este componente consulta Supabase durante la solicitud.
 async function EstadoSupabase() {
   await connection();
 
@@ -16,8 +15,6 @@ async function EstadoSupabase() {
       head: true,
     });
 
-  // Mensaje de diagnostico visible solamente en
-  // la terminal del servidor.
 if (error) {
   console.log(
     "GYMTRACK_SUPABASE_DIAGNOSTIC",

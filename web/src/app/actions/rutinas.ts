@@ -27,7 +27,6 @@ export async function crearRutina(formData: FormData) {
 
   const estimatedMinutes = Number(minutesRaw);
 
-  // Validaciones del servidor
   const difficulties = [
     "principiante",
     "intermedio",
@@ -52,7 +51,6 @@ export async function crearRutina(formData: FormData) {
 
   const supabase = await createClient();
 
-  // Verificar identidad.
   const { data: authData, error: authError } =
     await supabase.auth.getClaims();
 
@@ -62,7 +60,6 @@ export async function crearRutina(formData: FormData) {
     redirect("/login");
   }
 
-  // Consultar el rol real en PostgreSQL.
   const { data: profile, error: profileError } =
     await supabase
       .from("profiles")
@@ -74,8 +71,6 @@ export async function crearRutina(formData: FormData) {
     redirect("/dashboard");
   }
 
-  // Crear la rutina.
-  // El instructor_id nunca viene del formulario.
   const { error } = await supabase
     .from("workout_plans")
     .insert({
